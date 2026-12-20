@@ -18,3 +18,6 @@ __pycache__/
 # tipografía con licencia: queda solo en este equipo
 Fonts/
 web/fuentes/
+
+# videos originales pesados (en medios quedan las versiones livianas para la web)
+archivo/originales/

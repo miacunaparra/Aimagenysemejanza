@@ -7,7 +7,8 @@ añades en la carpeta «archivo» de este mismo equipo:
 
     archivo/datos.json        la lista de cosas guardadas (títulos, notas, enlaces…)
     archivo/medios/           las imágenes, videos y audios (si copias un archivo aquí a mano,
-                              aparece solo en la web la próxima vez que la abras)
+                              aparece solo en la web la próxima vez que la abras; si lo
+                              borras de aquí, desaparece de la web y queda anotado en la papelera)
     archivo/papelera/         lo que eliminas (por si te arrepientes)
 
 Solo usa la biblioteca estándar de Python 3, no hay que instalar nada.
@@ -111,6 +112,35 @@ def importar_sueltos(items):
             "creado": datetime.now().isoformat(timespec="seconds"),
         })
     return nuevos
+
+
+def quitar_perdidos(items):
+    """Saca de la lista lo que tiene su archivo en medios/ pero ese archivo ya no está (se borró
+    a mano). Sus datos quedan anotados en papelera/papelera.json. Devuelve (quedan, perdidos)."""
+    quedan, perdidos = [], []
+    for item in items:
+        valor = item.get("archivo")
+        if valor and ruta_medio_valida(valor) and not os.path.isfile(os.path.join(DATOS, valor)):
+            perdidos.append(item)
+        else:
+            quedan.append(item)
+    if perdidos:
+        anotar_en_papelera(perdidos)
+    return quedan, perdidos
+
+
+def anotar_en_papelera(borrados):
+    lista_papelera = os.path.join(PAPELERA, "papelera.json")
+    previos = []
+    if os.path.exists(lista_papelera):
+        with open(lista_papelera, encoding="utf-8") as f:
+            previos = json.load(f)
+    ahora = datetime.now().isoformat(timespec="seconds")
+    for borrado in borrados:
+        borrado["eliminado"] = ahora
+        previos.append(borrado)
+    with open(lista_papelera, "w", encoding="utf-8") as f:
+        json.dump(previos, f, ensure_ascii=False, indent=2)
 
 
 def posicion_valida(pos):
@@ -294,9 +324,9 @@ class Manejador(SimpleHTTPRequestHandler):
             return self._json({"ok": True, "app": FIRMA})
         if ruta == "/api/items":
             with cerrojo:
-                items = leer()
+                items, perdidos = quitar_perdidos(leer())
                 nuevos = importar_sueltos(items)
-                if nuevos:
+                if nuevos or perdidos:
                     items.extend(nuevos)
                     escribir(items)
                 return self._json({"items": items})
@@ -476,15 +506,7 @@ class Manejador(SimpleHTTPRequestHandler):
                     origen = os.path.join(DATOS, valor)
                     if os.path.isfile(origen):
                         shutil.move(origen, os.path.join(PAPELERA, os.path.basename(valor)))
-            lista_papelera = os.path.join(PAPELERA, "papelera.json")
-            previos = []
-            if os.path.exists(lista_papelera):
-                with open(lista_papelera, encoding="utf-8") as f:
-                    previos = json.load(f)
-            borrado["eliminado"] = datetime.now().isoformat(timespec="seconds")
-            previos.append(borrado)
-            with open(lista_papelera, "w", encoding="utf-8") as f:
-                json.dump(previos, f, ensure_ascii=False, indent=2)
+            anotar_en_papelera([borrado])
             escribir(quedan)
         return self._json({"ok": True})
 

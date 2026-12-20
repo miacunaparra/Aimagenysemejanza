@@ -28,8 +28,8 @@
       "alto": 1080,
       "editado": "2026-12-20T01:42:31",
       "pos": {
-        "x": 0.53307,
-        "y": 0.15149,
+        "x": 0.64352,
+        "y": 0.138,
         "w": 0.17791
       }
     },
@@ -44,8 +44,8 @@
       "alto": 1113,
       "editado": "2026-12-20T01:42:31",
       "pos": {
-        "x": 0.76587,
-        "y": 0.06744,
+        "x": 0.78439,
+        "y": 0.02776,
         "w": 0.15146
       }
     },
@@ -63,6 +63,65 @@
         "y": 0.0454,
         "w": 0.17526
       }
+    },
+    {
+      "tipo": "video",
+      "titulo": "All_is_full_of_love",
+      "archivo": "medios/All_is_full_of_love.mp4",
+      "mime": "video/mp4",
+      "id": "20261220-032015-34c03d",
+      "creado": "2026-12-20T03:20:15",
+      "ancho": 1280,
+      "alto": 844,
+      "editado": "2026-12-20T03:20:15",
+      "pos": {
+        "x": 0.17262,
+        "y": 0.16446,
+        "w": 0.1541
+      }
+    },
+    {
+      "tipo": "imagen",
+      "titulo": "",
+      "archivo": "medios/IMG_1781.jpg",
+      "mime": "image/jpeg",
+      "id": "20261220-032015-e21146",
+      "creado": "2026-12-20T03:20:15",
+      "ancho": 1169,
+      "alto": 987,
+      "editado": "2026-12-20T03:20:15",
+      "pos": {
+        "x": 0.42791,
+        "y": 0.15097,
+        "w": 0.24537
+      }
+    },
+    {
+      "tipo": "imagen",
+      "titulo": "",
+      "archivo": "medios/images.jpeg",
+      "mime": "image/jpeg",
+      "id": "20261220-032015-625616",
+      "creado": "2026-12-20T03:20:15",
+      "ancho": 657,
+      "alto": 467,
+      "editado": "2026-12-20T03:20:15",
+      "pos": {
+        "x": 0.7996,
+        "y": 0.48768,
+        "w": 0.16997
+      }
+    },
+    {
+      "tipo": "video",
+      "titulo": "Grabación de pantalla 2026-12-20 a la(s) 3.18.04 a.m.",
+      "archivo": "medios/Grabación de pantalla 2026-12-20 a la(s) 3.18.04 a.m..mp4",
+      "mime": "video/mp4",
+      "id": "20261220-033457-020378",
+      "creado": "2026-12-20T03:34:57",
+      "ancho": 1280,
+      "alto": 784,
+      "editado": "2026-12-20T03:34:57"
     }
   ]
 }
