@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A imagen y semejanza</title>
+  <link rel="preload" href="fuentes/ABCFavoritLining-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <!-- Texto de fondo: un párrafo por mesa de trabajo, cambia al ir bajando -->
+  <div class="fondo">
+    <img src="fondo/texto-1.png" width="2112" height="1800" alt="Crezco poco de la comida que me alimenta, y de lo poco que crezco, no crié ni perfeccioné las semillas.">
+    <img src="fondo/texto-2.png" width="2112" height="1800" alt="No he hecho mi propia ropa. Hablo un lenguaje que no inventé ni refiné. No descubrí las matematicas de las que hago uso.">
+    <img src="fondo/texto-3.png" width="2112" height="1800" alt="Estoy protegido por libertades y leyes que no concebí ni legislé, que no apliqué ni sentencié. Me emociona la música que no he creado yo mismo.">
+    <img src="fondo/texto-4.png" width="2112" height="1800" alt="Cuando necesité atención médica, me ví indefenso para ayudarme a mí mismo a sobrevivir. No inventé el transistor, el microprocesador, la programación orientada a objetos, o gran parte de la tecnología con la que trabajo.">
+    <img src="fondo/texto-5.png" width="2112" height="1800" alt="Amo y admiro a mi especie, viva o muerta, y dependo totalmente de ellos, por mi vida y mi bienestar.">
+  </div>
+
+  <header class="barra">
+    <a class="marca" href="#" id="marca">A imagen y semejanza</a>
+    <div class="acciones">
+      <button class="enlace-gris" id="mezclar" hidden title="olvidar el orden armado a mano y repartir todo al azar">mezclar</button>
+      <button class="boton-azul" id="abrir-panel">+ añadir</button>
+      <span class="solo-mirar" id="solo-mirar" hidden>solo para mirar · para añadir cosas abre «Abrir archivo.command»</span>
+    </div>
+  </header>
+
+  <p class="mensaje" id="mensaje" hidden></p>
+  <main class="tablero" id="tablero"></main>
+
+  <!-- Vista de detalle -->
+  <div class="detalle" id="detalle" hidden>
+    <div class="detalle-medio" id="detalle-medio"></div>
+    <aside class="detalle-info">
+      <div class="detalle-nav">
+        <button id="anterior" aria-label="anterior">←</button>
+        <button id="siguiente" aria-label="siguiente">→</button>
+        <button id="cerrar-detalle">cerrar</button>
+      </div>
+      <div id="detalle-texto"></div>
+      <div class="detalle-acciones">
+        <button id="editar">editar</button>
+        <button id="soltar-lugar" hidden>que se acomode sola</button>
+        <button id="eliminar">eliminar</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Panel para añadir / editar -->
+  <div class="velo" id="panel" hidden>
+    <form class="panel" id="formulario" autocomplete="off">
+      <div class="panel-cabeza">
+        <h2 id="panel-titulo">Añadir al archivo</h2>
+        <button type="button" class="enlace-gris" id="cerrar-panel">cerrar</button>
+      </div>
+
+      <div class="pestanas" id="pestanas">
+        <button type="button" data-modo="archivo" class="activo">archivo</button>
+        <button type="button" data-modo="enlace">enlace</button>
+        <button type="button" data-modo="texto">texto</button>
+      </div>
+
+      <div class="modo" data-modo="archivo">
+        <label class="zona" id="zona">
+          <input type="file" id="archivo" accept="image/*,video/*,audio/*" hidden>
+          <span class="zona-vacia">Arrastra una imagen, video o canción,<br>pégala con ⌘V o <u>elige un archivo</u></span>
+          <span class="zona-vista" id="zona-vista"></span>
+        </label>
+        <label class="campo" id="campo-portada" hidden>
+          <span>portada (opcional)</span>
+          <input type="file" id="portada" accept="image/*">
+        </label>
+      </div>
+
+      <div class="modo" data-modo="enlace" hidden>
+        <label class="campo">
+          <span>enlace</span>
+          <input type="url" id="enlace" placeholder="https://">
+        </label>
+        <div class="vista-enlace" id="vista-enlace"></div>
+      </div>
+
+      <div class="modo" data-modo="texto" hidden>
+        <label class="campo">
+          <span>texto o cita</span>
+          <textarea id="texto" rows="4"></textarea>
+        </label>
+      </div>
+
+      <div class="vista-edicion" id="vista-edicion" hidden></div>
+
+      <label class="campo"><span>título</span><input id="titulo"></label>
+      <label class="campo"><span>autor / fuente</span><input id="credito"></label>
+      <label class="campo"><span>nota — ¿por qué me llamó la atención?</span><textarea id="nota" rows="2"></textarea></label>
+      <div class="fila">
+        <label class="campo"><span>etiquetas</span><input id="etiquetas" placeholder="separadas por coma"></label>
+        <label class="campo campo-tipo"><span>tipo</span>
+          <select id="tipo">
+            <option value="imagen">imagen</option>
+            <option value="musica">música</option>
+            <option value="video">video</option>
+            <option value="texto">texto</option>
+            <option value="enlace">enlace</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="panel-pie">
+        <span class="estado" id="estado"></span>
+        <button type="submit" class="boton-azul" id="guardar">guardar</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="soltar" id="soltar" hidden><span>suelta para guardar en el archivo</span></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

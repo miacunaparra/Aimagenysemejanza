@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "tipo": "imagen",
+      "titulo": "",
+      "archivo": "medios/sivivo100años100añospiensoenti.png",
+      "mime": "image/png",
+      "id": "20261220-011808-e27df7",
+      "creado": "2026-12-20T01:18:08",
+      "ancho": 1747,
+      "alto": 1328,
+      "editado": "2026-12-20T01:18:08"
+    },
+    {
+      "tipo": "video",
+      "titulo": "berniemac",
+      "archivo": "medios/berniemac.mp4",
+      "mime": "video/mp4",
+      "id": "20261220-014231-198053",
+      "creado": "2026-12-20T01:42:31",
+      "ancho": 1920,
+      "alto": 1080,
+      "editado": "2026-12-20T01:42:31"
+    },
+    {
+      "tipo": "imagen",
+      "titulo": "",
+      "archivo": "medios/dd8d0d44ba47acf23bb80bfc14f31d4a.jpg",
+      "mime": "image/jpeg",
+      "id": "20261220-014231-b563bf",
+      "creado": "2026-12-20T01:42:31",
+      "ancho": 735,
+      "alto": 1113,
+      "editado": "2026-12-20T01:42:31"
+    },
+    {
+      "tipo": "imagen",
+      "titulo": "",
+      "archivo": "medios/ot9vQ_CzgDf8_1200x1200.jpg",
+      "mime": "image/jpeg",
+      "id": "20261220-020546-c57cf8",
+      "creado": "2026-12-20T02:05:46",
+      "ancho": 943,
+      "alto": 1200
+    }
+  ]
+}

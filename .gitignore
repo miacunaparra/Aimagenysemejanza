@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# se genera con Publicar.command
+para-publicar/
+
+# lo eliminado y los respaldos automáticos quedan solo en este equipo
+archivo/papelera/
+archivo/datos.anterior.json
+archivo/*.tmp
+archivo/medios/*.parcial
+
+__pycache__/
+
+# archivo vacío suelto
+/Aimagenysemejanza
