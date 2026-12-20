@@ -14,3 +14,7 @@ __pycache__/
 
 # archivo vacío suelto
 /Aimagenysemejanza
+
+# tipografía con licencia: queda solo en este equipo
+Fonts/
+web/fuentes/
