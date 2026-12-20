@@ -42,6 +42,15 @@ button { background: none; border: 0; cursor: pointer; }
    Sin animación: se mueven solo con el scroll, como el resto de la página. */
 
 body { position: relative; }
+.marco, .lienzo { position: relative; }
+
+/* En el teléfono la página no se rearma: es la misma del computador, entera y en
+   miniatura (el mismo orden, todo más chico). app.js le da al lienzo el ancho de una
+   pantalla de computador y lo achica hasta que calce con el teléfono. */
+.marco.miniatura { overflow: hidden; overflow: clip; padding-top: 24px; }
+.lienzo.miniatura { width: var(--lienzo-ancho); transform: scale(var(--escala)); transform-origin: 0 0; }
+.lienzo.miniatura .fondo img { width: min(calc(var(--lienzo-ancho) * .48), var(--lienzo-pantalla), 920px); }
+.lienzo.miniatura .tablero { min-height: 0; }
 
 .fondo {
   position: absolute;
@@ -372,7 +381,6 @@ body.moviendo .tarjeta:not(.arrastrando) { pointer-events: none; }
 @media (max-width: 760px) {
   .barra { gap: 16px; padding: 14px 16px 22px; }
   .mensaje { padding: 110px 16px 0; }
-  .fondo img { width: 94vw; }
   .detalle { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 20px; padding: 20px 16px; }
   .detalle-info { max-height: 45vh; }
   .detalle-nav { order: -1; }

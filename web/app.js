@@ -8,6 +8,8 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 const estado = { items: [], conectado: false };
 const tablero = $("#tablero");
+const lienzo = $("#lienzo");
+const marco = $("#marco");
 
 /* ------------------------------------------------------------ utilidades */
 
@@ -188,22 +190,26 @@ function crearTarjeta(item) {
 
 /* ------------------------------------------------------------ distribución desordenada */
 
-// Tamaños como en la referencia, en fracción del ancho de la pantalla: algunas cosas grandes,
+// Tamaños como en la referencia, en fracción del ancho de la página: algunas cosas grandes,
 // otras medianas, otras chicas. Los textos y enlaces sin imagen quedan medianos, para leerse.
-const TAMANOS = {
-  computador: { chica: [0.10, 0.13], mediana: [0.15, 0.20], grande: [0.23, 0.29], ficha: [0.14, 0.19] },
-  movil: { chica: [0.36, 0.44], mediana: [0.50, 0.62], grande: [0.70, 0.84], ficha: [0.52, 0.64] },
-};
+const TAMANOS = { chica: [0.10, 0.13], mediana: [0.15, 0.20], grande: [0.23, 0.29], ficha: [0.14, 0.19] };
 
 // Cada cosa tiene siempre el mismo tamaño (grande, mediana o chica), en cualquier pantalla.
-function anchoDe(el, ancho, movil) {
+function anchoDe(el, ancho) {
   const r = azar(el.dataset.id + ":tamaño");
   const t = r();
-  const tabla = movil ? TAMANOS.movil : TAMANOS.computador;
-  const rango = !el.querySelector(".medio") ? tabla.ficha : t < 0.3 ? tabla.chica : t < 0.72 ? tabla.mediana : tabla.grande;
-  const w = ancho * (rango[0] + r() * (rango[1] - rango[0]));
-  return Math.round(Math.min(w, movil ? ancho * 0.9 : 720));
+  const rango = !el.querySelector(".medio") ? TAMANOS.ficha : t < 0.3 ? TAMANOS.chica : t < 0.72 ? TAMANOS.mediana : TAMANOS.grande;
+  return Math.round(Math.min(ancho * (rango[0] + r() * (rango[1] - rango[0])), 720));
 }
+
+// En el teléfono la página no se rearma para la pantalla angosta: es la misma del computador,
+// entera y en miniatura. Así el orden es igual en cualquier pantalla y no salta al navegar
+// (la barra del navegador del teléfono, que aparece y se esconde, ya no la cambia).
+const COMPUTADOR = { ancho: 1512, alto: 860 }; // la pantalla con la que se arma la miniatura
+let escala = 1; // cuánto se achica la página en el teléfono (1 = tamaño real)
+// (teléfonos y tablets, verticales u horizontales, y cualquier ventana angosta)
+const pantallaTactil = matchMedia("(hover: none) and (pointer: coarse)");
+const enMiniatura = () => document.documentElement.clientWidth < 760 || pantallaTactil.matches;
 
 // Dónde está el texto dentro de cada imagen del fondo (fracciones de su ancho y alto),
 // medido de los PNG: izquierda, arriba, derecha, abajo.
@@ -215,17 +221,17 @@ const TEXTO_EN_FONDO = [
   [0.048, 0.320, 0.952, 0.657],
 ];
 
-// Rectángulos (en coordenadas del tablero) que ocupan los párrafos, con su margen de aire.
+// Rectángulos (en coordenadas del tablero, sin achicar) que ocupan los párrafos, con su aire.
 function zonasDeTexto(aire) {
   const caja = tablero.getBoundingClientRect();
   return $$(".fondo img").map((img, i) => {
     const r = img.getBoundingClientRect();
     const [x0, y0, x1, y1] = TEXTO_EN_FONDO[i] || [0, 0, 1, 1];
     return {
-      x: r.left - caja.left + x0 * r.width,
-      y: r.top - caja.top + y0 * r.height,
-      w: (x1 - x0) * r.width,
-      h: (y1 - y0) * r.height,
+      x: (r.left - caja.left + x0 * r.width) / escala,
+      y: (r.top - caja.top + y0 * r.height) / escala,
+      w: ((x1 - x0) * r.width) / escala,
+      h: ((y1 - y0) * r.height) / escala,
       aire,
     };
   });
@@ -285,9 +291,9 @@ function colocar(planes, zonas, ancho, alto, op) {
     p.y = lugar.y;
   };
 
-  // 1) primero lo que acomodaste a mano (en computador), tal cual lo dejaste; solo si en
-  //    otra pantalla quedara sobre un párrafo, se corre lo mínimo para no tocarlo
-  const fijas = op.movil ? [] : planes.filter((p) => p.pos);
+  // 1) primero lo que acomodaste a mano, tal cual lo dejaste; solo si en otra pantalla
+  //    quedara sobre un párrafo, se corre lo mínimo para no tocarlo
+  const fijas = planes.filter((p) => p.pos);
   for (const p of fijas) {
     anotar(p, lejosDelTexto({ x: p.pos.x * ancho, y: p.pos.y * alto, w: p.w, h: p.h, aire: 0 }, zonas, ancho, op));
   }
@@ -322,16 +328,8 @@ function colocar(planes, zonas, ancho, alto, op) {
         const y = o.y + o.h / 2 + Math.sin(angulo) * ((o.h + p.h) / 2) * cerca - p.h / 2;
         return { x: Math.min(xMax, Math.max(xMin, x)), y: Math.min(yMax, Math.max(op.arriba, y)), w: p.w, h: p.h, aire: 0 };
       };
-      // en el celular, lo acomodado a mano queda a la misma altura de la página (el lado se
-      // ajusta solo, porque la pantalla es angosta)
-      const cercaDe = (yMeta, holgura) => ({
-        x: xMin + r() * (xMax - xMin),
-        y: Math.min(yMax, Math.max(op.arriba, yMeta + (r() - 0.5) * holgura)),
-        w: p.w, h: p.h, aire: 0,
-      });
-      if (p.pos) for (let t = 0; t < 600 && !lugar; t++) lugar = prueba(cercaDe(p.pos.y * alto, 120 + t * 6));
       // lo más reciente cae en la primera pantalla, para verlo apenas se abre la web
-      if (!lugar && p === planes[0]) for (let t = 0; t < 300 && !lugar; t++) lugar = prueba(alAzar(innerHeight - p.h - 30));
+      if (p === planes[0]) for (let t = 0; t < 300 && !lugar; t++) lugar = prueba(alAzar(op.pantalla - p.h - 30));
       // algunas buscan a otra y se montan un poco sobre ella
       if (!lugar && puestas.length && r() < 0.4) for (let t = 0; t < 80 && !lugar; t++) lugar = prueba(junto());
       // el resto cae en cualquier parte
@@ -359,16 +357,24 @@ function lejosDelTexto(c, zonas, ancho, op) {
 
 function maquetar() {
   const tarjetas = $$(".tarjeta", tablero);
+  // en el teléfono se arma como en un computador y después se achica entera
+  const mini = enMiniatura();
+  escala = mini ? document.documentElement.clientWidth / COMPUTADOR.ancho : 1;
+  lienzo.classList.toggle("miniatura", mini);
+  marco.classList.toggle("miniatura", mini);
+  lienzo.style.setProperty("--lienzo-ancho", COMPUTADOR.ancho + "px");
+  lienzo.style.setProperty("--lienzo-pantalla", COMPUTADOR.alto + "px");
+  lienzo.style.setProperty("--escala", escala);
   const ancho = tablero.clientWidth;
-  const movil = ancho < 760;
-  const op = { movil, margen: movil ? 12 : 32, arriba: movil ? 76 : 84, abajo: 60, separacion: movil ? 14 : 22, maxTapado: 0.3 };
-  const aireTexto = movil ? 20 : 36;
+  const pantalla = mini ? COMPUTADOR.alto : innerHeight;
+  const op = { margen: 32, arriba: 84, abajo: 60, separacion: 22, maxTapado: 0.3, pantalla };
+  const aireTexto = 36;
   const porId = new Map(estado.items.map((i) => [i.id, i]));
 
   const tamanos = () => {
     const planes = tarjetas.map((el) => {
       const pos = porId.get(el.dataset.id)?.pos || null;
-      const w = pos && !movil ? Math.round(pos.w * ancho) : anchoDe(el, ancho, movil);
+      const w = pos ? Math.round(pos.w * ancho) : anchoDe(el, ancho);
       el.style.width = w + "px";
       return { el, w, pos };
     });
@@ -379,7 +385,7 @@ function maquetar() {
   // alto de la página: mínimo 5 pantallas (los 5 párrafos); si hay muchas cosas, crece
   let planes = tamanos();
   const superficie = planes.reduce((s, p) => s + p.w * p.h, 0);
-  let alto = Math.max(innerHeight * 5, superficie / (ancho * 0.34));
+  let alto = Math.max(pantalla * 5, superficie / (ancho * 0.34));
 
   // repartir sin tocar los párrafos; si no caben, alargar la página y probar de nuevo
   let listo = false;
@@ -396,6 +402,9 @@ function maquetar() {
     p.el.style.left = Math.round(p.x ?? op.margen) + "px";
     p.el.style.top = Math.round(p.y ?? op.arriba) + "px";
   }
+
+  // la miniatura ocupa solo lo que se ve de ella (si no, quedaría un gran vacío abajo)
+  marco.style.height = mini ? Math.ceil(alto * escala + parseFloat(getComputedStyle(marco).paddingTop)) + "px" : "";
 }
 
 const obsVisible = new IntersectionObserver((entradas) => {
@@ -432,6 +441,7 @@ function pintar() {
   mensaje();
   document.body.classList.toggle("se-puede-mover", sePuedeMover());
   mostrarMezclar();
+  fijarNuevas();
 }
 
 function mensaje() {
@@ -448,16 +458,19 @@ function mensaje() {
 
 /* ------------------------------------------------------------ al cambiar el tamaño de la ventana */
 
-// El tamaño de los párrafos depende del ancho y del alto de la ventana: si cambia, se reparte
-// de nuevo. (Los saltos chicos de alto, como la barra del navegador en el celular, se ignoran.)
-let anchoPrevio = innerWidth;
+// En el computador el tamaño de los párrafos depende del ancho y del alto de la ventana: si
+// cambia, se reparte de nuevo (los saltos chicos de alto se ignoran). En el teléfono solo
+// importa el ancho (al girarlo): la miniatura se ajusta, pero el orden sigue igual.
+let anchoPrevio = document.documentElement.clientWidth;
 let altoPrevio = innerHeight;
 let esperaResize;
 addEventListener("resize", () => {
   clearTimeout(esperaResize);
   esperaResize = setTimeout(() => {
-    if (innerWidth !== anchoPrevio || Math.abs(innerHeight - altoPrevio) > 120) {
-      anchoPrevio = innerWidth;
+    const ancho = document.documentElement.clientWidth;
+    const cambioAlto = !enMiniatura() && Math.abs(innerHeight - altoPrevio) > 120;
+    if (ancho !== anchoPrevio || cambioAlto) {
+      anchoPrevio = ancho;
       altoPrevio = innerHeight;
       maquetar();
     }
@@ -624,7 +637,7 @@ tablero.addEventListener("click", (e) => {
 /* ------------------------------------------------------------ acomodar a mano (arrastrando) */
 
 // Solo en tu computador, con el archivo abierto con «Abrir archivo.command», y con mouse.
-const sePuedeMover = () => estado.conectado && tablero.clientWidth >= 760;
+const sePuedeMover = () => estado.conectado && !enMiniatura();
 let arrastre = null;
 let recienMovida = false;
 
@@ -638,7 +651,8 @@ function guardarPosiciones(posiciones) {
 }
 
 // La primera vez que mueves algo, todo queda fijo donde está: así nada más salta de lugar
-// mientras armas tu orden. Lo nuevo que agregues después se acomoda solo en el espacio libre.
+// mientras armas tu orden. Lo nuevo que agregues después se acomoda solo en el espacio libre
+// y queda fijo ahí (ver fijarNuevas).
 function posicionesActuales() {
   const ancho = tablero.clientWidth;
   const alto = tablero.offsetHeight;
@@ -647,6 +661,15 @@ function posicionesActuales() {
     posiciones[el.dataset.id] = { x: el.offsetLeft / ancho, y: el.offsetTop / alto, w: el.offsetWidth / ancho };
   }
   return posiciones;
+}
+
+// Si ya armaste un orden, lo que agregues después queda fijo donde cayó: así quien mire la
+// web (en cualquier pantalla, también en el teléfono) lo ve justo como tú.
+function fijarNuevas() {
+  if (!sePuedeMover() || !estado.items.some((i) => i.pos)) return;
+  const todas = posicionesActuales();
+  const nuevas = estado.items.filter((i) => !i.pos && todas[i.id]).map((i) => [i.id, todas[i.id]]);
+  if (nuevas.length) guardarPosiciones(Object.fromEntries(nuevas));
 }
 
 tablero.addEventListener("pointerdown", (e) => {
@@ -713,9 +736,13 @@ $("#mezclar").onclick = () => {
 
 $("#soltar-lugar").onclick = () => {
   const id = $("#detalle").dataset.id;
-  guardarPosiciones({ [id]: null });
+  const item = estado.items.find((i) => i.id === id);
+  if (item) delete item.pos;
   cerrarDetalle();
   maquetar();
+  // se acomoda sola en otro lugar libre; si hay un orden armado, queda fija ahí
+  const hayOrden = estado.items.some((i) => i.pos);
+  guardarPosiciones({ [id]: hayOrden ? posicionesActuales()[id] : null });
 };
 tablero.addEventListener("keydown", (e) => {
   const t = e.target.closest(".tarjeta");
