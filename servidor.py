@@ -88,15 +88,42 @@ def ruta_medio_valida(valor):
     return isinstance(valor, str) and valor.startswith("medios/") and nombre_medio_valido(valor[len("medios/"):])
 
 
+# Los nombres que pone el propio servidor a lo que se sube o a las portadas de los enlaces
+# (20261220-165131-c5358e.jpg). Si uno de esos no está en la lista, es lo que quedó de una
+# subida que no se guardó: no se convierte en tarjeta.
+NOMBRE_DEL_SERVIDOR = re.compile(r"\d{8}-\d{6}-[0-9a-f]{6}\.[a-z0-9]{1,5}")
+HORAS_PARA_APARTAR = 12
+
+
+def usados_en(items):
+    nfc = lambda s: unicodedata.normalize("NFC", s)
+    return {nfc(os.path.basename(i[c])) for i in items for c in ("archivo", "portada")
+            if isinstance(i.get(c), str)}
+
+
+def apartar_sobrantes(items):
+    """Lleva a papelera/ lo que quedó de subidas que no se guardaron, cuando ya pasaron
+    unas horas (para no tocar algo que se está subiendo justo ahora)."""
+    usados = usados_en(items)
+    limite = datetime.now().timestamp() - HORAS_PARA_APARTAR * 3600
+    for nombre in os.listdir(MEDIOS):
+        ruta = os.path.join(MEDIOS, nombre)
+        if (NOMBRE_DEL_SERVIDOR.fullmatch(nombre) and nombre not in usados
+                and os.path.isfile(ruta) and os.path.getmtime(ruta) < limite):
+            os.makedirs(PAPELERA, exist_ok=True)
+            os.replace(ruta, os.path.join(PAPELERA, nombre))
+
+
 def importar_sueltos(items):
     """Registra las imágenes, videos y audios que se copiaron a mano en archivo/medios."""
     nfc = lambda s: unicodedata.normalize("NFC", s)
-    usados = {nfc(os.path.basename(i[c])) for i in items for c in ("archivo", "portada") if i.get(c)}
+    usados = usados_en(items)
     nuevos = []
     for nombre in sorted(os.listdir(MEDIOS)):
         ruta = os.path.join(MEDIOS, nombre)
         if (not nombre_medio_valido(nombre) or nombre.endswith((".parcial", ".tmp"))
-                or nfc(nombre) in usados or not os.path.isfile(ruta)):
+                or nfc(nombre) in usados or NOMBRE_DEL_SERVIDOR.fullmatch(nombre)
+                or not os.path.isfile(ruta)):
             continue
         mime = mimetypes.guess_type(nombre)[0] or ""
         tipo = ("imagen" if mime.startswith("image/") else "video" if mime.startswith("video/")
@@ -144,16 +171,21 @@ def anotar_en_papelera(borrados):
 
 
 def posicion_valida(pos):
-    """Lugar elegido a mano: x, y y ancho como fracciones de la página (o None para soltarla)."""
+    """Lugar elegido a mano: x, y y ancho como fracciones de la página, y el giro en grados
+    si se lo diste (r). None si no vale (y entonces se suelta)."""
     if not isinstance(pos, dict):
         return None
     try:
         x, y, w = float(pos["x"]), float(pos["y"]), float(pos["w"])
+        r = float(pos.get("r") or 0)
     except (KeyError, TypeError, ValueError):
         return None
-    if not (-1 <= x <= 2 and 0 <= y <= 1 and 0 < w <= 1.5):
+    if not (-1 <= x <= 2 and 0 <= y <= 1 and 0 < w <= 1.5 and -180 <= r <= 180):
         return None
-    return {"x": round(x, 5), "y": round(y, 5), "w": round(w, 5)}
+    limpia = {"x": round(x, 5), "y": round(y, 5), "w": round(w, 5)}
+    if "r" in pos and pos["r"] is not None:
+        limpia["r"] = round(r, 1)
+    return limpia
 
 
 def limpiar(datos):
@@ -235,10 +267,49 @@ def descargar_imagen(url):
     return guardar_bytes(datos, extension(urllib.parse.urlparse(url).path, tipo))
 
 
+# Sitios que entregan título, autor e imagen de cada enlace en su formato oficial (oEmbed).
+# Spotify, por ejemplo, no pone esos datos en su página si no se abre en un navegador.
+OEMBED = [
+    (r"(^|\.)spotify\.com$", "https://open.spotify.com/oembed?url={}"),
+    (r"(^|\.)(youtube\.com|youtu\.be)$", "https://www.youtube.com/oembed?format=json&url={}"),
+    (r"(^|\.)vimeo\.com$", "https://vimeo.com/api/oembed.json?url={}"),
+    (r"(^|\.)soundcloud\.com$", "https://soundcloud.com/oembed?format=json&url={}"),
+]
+
+
+def leer_oembed(url, host):
+    for patron, plantilla in OEMBED:
+        if re.search(patron, host):
+            req = urllib.request.Request(plantilla.format(urllib.parse.quote(url, safe="")),
+                                         headers={"User-Agent": UA, "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=10) as r:
+                datos = json.loads(r.read(200_000).decode("utf-8"))
+            return datos if isinstance(datos, dict) else None
+    return None
+
+
 def vista_previa(url):
-    sitio = (urllib.parse.urlparse(url).hostname or "").replace("www.", "")
+    host = (urllib.parse.urlparse(url).hostname or "").lower()
+    sitio = host.replace("www.", "")
     res = {"enlace": url, "sitio": sitio}
     imagen = None
+    try:
+        oembed = leer_oembed(url, host)
+    except Exception:
+        oembed = None
+    if oembed and oembed.get("title"):
+        res["titulo"] = str(oembed["title"]).strip()
+        res["credito"] = str(oembed.get("author_name") or "").strip()
+        yt = id_youtube(url)
+        for candidata in filter(None, [oembed.get("thumbnail_url"), yt and f"https://i.ytimg.com/vi/{yt}/hqdefault.jpg"]):
+            try:
+                portada = descargar_imagen(candidata)
+            except Exception:
+                continue
+            if portada:
+                res["portada"] = portada
+                break
+        return res
     try:
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "es,en;q=0.8"})
         with urllib.request.urlopen(req, timeout=10) as r:
@@ -325,6 +396,7 @@ class Manejador(SimpleHTTPRequestHandler):
         if ruta == "/api/items":
             with cerrojo:
                 items, perdidos = quitar_perdidos(leer())
+                apartar_sobrantes(items)
                 nuevos = importar_sueltos(items)
                 if nuevos or perdidos:
                     items.extend(nuevos)
@@ -420,7 +492,7 @@ class Manejador(SimpleHTTPRequestHandler):
                     return self._json({"error": "El enlace debe empezar con http:// o https://"}, 400)
                 return self._json(vista_previa(url))
             if ruta == "/api/posiciones":
-                # el orden armado a mano: {id: {x, y, w}} en fracciones de la página, o null para soltarla
+                # el orden armado a mano: {id: {x, y, w, r}} (fracciones de la página y giro), o null para soltarla
                 pedidas = self._cuerpo_json().get("posiciones") or {}
                 if not isinstance(pedidas, dict):
                     raise ValueError

@@ -175,15 +175,29 @@ function contenidoTarjeta(item) {
     ${item.credito ? `<div class="chico">${esc(item.credito)}</div>` : ""}</div>`;
 }
 
+// Manillas para cambiar el tamaño y girar (solo se ven en tu archivo, en el computador).
+const MANILLAS =
+  `<span class="manilla manilla-giro" data-manilla="giro" title="girar (con shift, de 15° en 15°)"></span>` +
+  `<span class="manilla manilla-tamano" data-manilla="tamano" title="cambiar el tamaño"></span>`;
+
 function crearTarjeta(item) {
   const el = document.createElement("article");
   el.className = "tarjeta";
   el.tabIndex = 0;
   el.dataset.id = item.id;
-  const r = azar(item.id);
-  el.style.setProperty("--giro", ((r() - 0.5) * 3).toFixed(2) + "deg");
-  el.innerHTML = contenidoTarjeta(item);
+  el.innerHTML = contenidoTarjeta(item) + MANILLAS;
+  ponerGiro(el, item);
   return el;
+}
+
+// El giro que le diste a mano; si no, uno leve al azar (siempre el mismo para cada cosa).
+function ponerGiro(el, item) {
+  const r = item.pos && Number.isFinite(item.pos.r) ? item.pos.r : null;
+  const giro = r ?? (azar(item.id)() - 0.5) * 3;
+  el.style.setProperty("--giro", giro.toFixed(2) + "deg");
+  el.classList.toggle("girada", r !== null);
+  if (r !== null) el.dataset.giro = r;
+  else delete el.dataset.giro;
 }
 
 /* ------------------------------------------------------------ distribución desordenada */
@@ -204,13 +218,18 @@ document.body.append(regla);
 const altoPantalla = () => regla.offsetHeight || innerHeight;
 
 // Cada cosa tiene siempre el mismo tamaño (grande, mediana o chica), en cualquier pantalla.
-function anchoDe(el, ancho, movil) {
+function fraccionDe(el, tabla) {
   const r = azar(el.dataset.id + ":tamaño");
   const t = r();
-  const tabla = movil ? TAMANOS.movil : TAMANOS.computador;
   const rango = !el.querySelector(".medio") ? tabla.ficha : t < 0.3 ? tabla.chica : t < 0.72 ? tabla.mediana : tabla.grande;
-  const w = ancho * (rango[0] + r() * (rango[1] - rango[0]));
-  return Math.round(Math.min(w, movil ? ancho * 0.9 : 720));
+  return rango[0] + r() * (rango[1] - rango[0]);
+}
+
+function anchoDe(el, ancho, movil, pos) {
+  let f = fraccionDe(el, movil ? TAMANOS.movil : TAMANOS.computador);
+  // si en el computador la agrandaste o achicaste, en el celular cambia en la misma proporción
+  if (movil && pos) f *= pos.w / fraccionDe(el, TAMANOS.computador);
+  return Math.round(Math.max(60, Math.min(ancho * f, movil ? ancho * 0.9 : 720)));
 }
 
 // Dónde está el texto dentro de cada imagen del fondo (fracciones de su ancho y alto),
@@ -380,7 +399,7 @@ function maquetar() {
   const tamanos = () => {
     const planes = tarjetas.map((el) => {
       const pos = porId.get(el.dataset.id)?.pos || null;
-      const w = pos && !movil ? Math.round(pos.w * ancho) : anchoDe(el, ancho, movil);
+      const w = pos && !movil ? Math.round(pos.w * ancho) : anchoDe(el, ancho, movil, pos);
       el.style.width = w + "px";
       return { el, w, pos };
     });
@@ -408,6 +427,7 @@ function maquetar() {
   for (const p of planes) {
     p.el.style.left = Math.round(p.x ?? op.margen) + "px";
     p.el.style.top = Math.round(p.y ?? op.arriba) + "px";
+    ponerGiro(p.el, porId.get(p.el.dataset.id) || {});
   }
 }
 
@@ -662,7 +682,9 @@ function posicionesActuales() {
   const alto = tablero.offsetHeight;
   const posiciones = {};
   for (const el of $$(".tarjeta", tablero)) {
-    posiciones[el.dataset.id] = { x: el.offsetLeft / ancho, y: el.offsetTop / alto, w: el.offsetWidth / ancho };
+    const pos = { x: el.offsetLeft / ancho, y: el.offsetTop / alto, w: el.offsetWidth / ancho };
+    if (el.dataset.giro !== undefined) pos.r = +el.dataset.giro;
+    posiciones[el.dataset.id] = pos;
   }
   return posiciones;
 }
@@ -681,8 +703,20 @@ tablero.addEventListener("pointerdown", (e) => {
   const el = e.target.closest(".tarjeta");
   if (!el || e.target.closest("[data-sonar], [data-progreso], a")) return;
   e.preventDefault();
-  arrastre = { el, x0: e.clientX, y0: e.clientY, s0: scrollY, left: el.offsetLeft, top: el.offsetTop, movio: false, ultimo: e };
+  // se toma del medio para moverla, de una manilla para cambiar el tamaño o girarla
+  const modo = e.target.closest("[data-manilla]")?.dataset.manilla || "mover";
+  arrastre = {
+    el, modo, x0: e.clientX, y0: e.clientY, s0: scrollY, left: el.offsetLeft, top: el.offsetTop,
+    ancho0: el.offsetWidth, alto0: el.offsetHeight,
+    giro0: parseFloat(el.style.getPropertyValue("--giro")) || 0, angulo0: anguloDesdeElCentro(el, e),
+    movio: false, ultimo: e,
+  };
 });
+
+function anguloDesdeElCentro(el, e) {
+  const r = el.getBoundingClientRect();
+  return (Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180) / Math.PI;
+}
 
 function seguirArrastre(e) {
   if (!arrastre) return;
@@ -692,24 +726,40 @@ function seguirArrastre(e) {
   if (!arrastre.movio && Math.hypot(dx, dy) < 5) return;
   if (!arrastre.movio) {
     arrastre.movio = true;
-    arrastre.el.classList.add("arrastrando");
-    document.body.classList.add("moviendo");
+    arrastre.el.classList.add(arrastre.modo === "mover" ? "arrastrando" : "ajustando");
+    document.body.classList.add("moviendo", "moviendo-" + arrastre.modo);
   }
-  arrastre.el.style.left = arrastre.left + dx + "px";
-  arrastre.el.style.top = arrastre.top + dy + "px";
+  const { el, modo } = arrastre;
+  if (modo === "tamano") {
+    // desde la esquina, sin deformarla: el ancho sigue al mouse y el alto se ajusta solo
+    const d = (dx + dy * (arrastre.ancho0 / arrastre.alto0)) / 2;
+    const ancho = Math.max(70, Math.min(tablero.clientWidth * 0.7, arrastre.ancho0 + d));
+    el.style.width = Math.round(ancho) + "px";
+  } else if (modo === "giro") {
+    let giro = arrastre.giro0 + anguloDesdeElCentro(el, e) - arrastre.angulo0;
+    giro = ((((giro + 180) % 360) + 360) % 360) - 180;
+    if (e.shiftKey) giro = Math.round(giro / 15) * 15;
+    else if (Math.abs(giro) < 2) giro = 0; // cerca de derecha, queda derecha
+    el.style.setProperty("--giro", giro.toFixed(1) + "deg");
+    el.dataset.giro = giro.toFixed(1);
+    el.classList.add("girada");
+  } else {
+    el.style.left = arrastre.left + dx + "px";
+    el.style.top = arrastre.top + dy + "px";
+  }
 }
 addEventListener("pointermove", seguirArrastre);
 addEventListener("scroll", () => arrastre && arrastre.movio && seguirArrastre(arrastre.ultimo), { passive: true });
 
 addEventListener("pointerup", () => {
   if (!arrastre) return;
-  const { el, movio } = arrastre;
+  const { el, movio, modo } = arrastre;
   arrastre = null;
   if (!movio) return;
   recienMovida = true;
   setTimeout(() => (recienMovida = false), 0);
-  el.classList.remove("arrastrando");
-  document.body.classList.remove("moviendo");
+  el.classList.remove("arrastrando", "ajustando");
+  document.body.classList.remove("moviendo", "moviendo-" + modo);
   // que no quede fuera de la página
   const ancho = tablero.clientWidth;
   const alto = tablero.offsetHeight;

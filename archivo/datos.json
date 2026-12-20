@@ -3,51 +3,62 @@
   "items": [
     {
       "tipo": "imagen",
-      "titulo": "",
+      "titulo": "Si vivo 100 años, 100 años pienso en ti",
       "archivo": "medios/sivivo100años100añospiensoenti.png",
       "mime": "image/png",
       "id": "20261220-011808-e27df7",
       "creado": "2026-12-20T01:18:08",
       "ancho": 1747,
       "alto": 1328,
-      "editado": "2026-12-20T01:18:08",
+      "editado": "2026-12-20T16:49:04",
       "pos": {
         "x": 0.02976,
         "y": 0.12763,
         "w": 0.18452
-      }
+      },
+      "credito": "",
+      "nota": "",
+      "etiquetas": []
     },
     {
       "tipo": "video",
-      "titulo": "berniemac",
+      "titulo": "and_whats_the_most_precious_to_you_beyond_family?",
       "archivo": "medios/berniemac.mp4",
       "mime": "video/mp4",
       "id": "20261220-014231-198053",
       "creado": "2026-12-20T01:42:31",
-      "ancho": 1920,
-      "alto": 1080,
-      "editado": "2026-12-20T01:42:31",
+      "ancho": 1280,
+      "alto": 720,
+      "editado": "2026-12-20T16:47:39",
       "pos": {
-        "x": 0.61839,
-        "y": 0.13826,
-        "w": 0.17791
-      }
+        "x": 0.60251,
+        "y": 0.138,
+        "w": 0.2037,
+        "r": 0.0
+      },
+      "credito": "",
+      "nota": "",
+      "etiquetas": []
     },
     {
       "tipo": "imagen",
-      "titulo": "",
+      "titulo": "Miguel adrover, SS 2001",
       "archivo": "medios/dd8d0d44ba47acf23bb80bfc14f31d4a.jpg",
       "mime": "image/jpeg",
       "id": "20261220-014231-b563bf",
       "creado": "2026-12-20T01:42:31",
       "ancho": 735,
       "alto": 1113,
-      "editado": "2026-12-20T01:42:31",
+      "editado": "2026-12-20T16:48:13",
       "pos": {
-        "x": 0.78439,
-        "y": 0.02776,
-        "w": 0.15146
-      }
+        "x": 0.78241,
+        "y": 0.02438,
+        "w": 0.13955,
+        "r": 15.1
+      },
+      "credito": "",
+      "nota": "",
+      "etiquetas": []
     },
     {
       "tipo": "imagen",
@@ -59,73 +70,402 @@
       "ancho": 943,
       "alto": 1200,
       "pos": {
-        "x": 0.07209,
-        "y": 0.0454,
-        "w": 0.17526
-      }
+        "x": 0.07937,
+        "y": 0.05525,
+        "w": 0.16534
+      },
+      "credito": "Deana lawson",
+      "nota": "",
+      "etiquetas": [],
+      "editado": "2026-12-20T16:48:47"
     },
     {
       "tipo": "video",
-      "titulo": "All_is_full_of_love",
+      "titulo": "All is full of love",
       "archivo": "medios/All_is_full_of_love.mp4",
       "mime": "video/mp4",
       "id": "20261220-032015-34c03d",
       "creado": "2026-12-20T03:20:15",
       "ancho": 1280,
       "alto": 844,
-      "editado": "2026-12-20T03:20:15",
+      "editado": "2026-12-20T16:49:20",
       "pos": {
-        "x": 0.49405,
+        "x": 0.27183,
         "y": 0.02179,
-        "w": 0.1541
-      }
+        "w": 0.1369
+      },
+      "credito": "",
+      "nota": "",
+      "etiquetas": []
     },
     {
       "tipo": "imagen",
-      "titulo": "",
-      "archivo": "medios/IMG_1781.jpg",
-      "mime": "image/jpeg",
-      "id": "20261220-032015-e21146",
-      "creado": "2026-12-20T03:20:15",
-      "ancho": 1169,
-      "alto": 987,
-      "editado": "2026-12-20T03:20:15",
-      "pos": {
-        "x": 0.40476,
-        "y": 0.15071,
-        "w": 0.24537
-      }
-    },
-    {
-      "tipo": "imagen",
-      "titulo": "",
+      "titulo": "Zalo y rocky",
       "archivo": "medios/images.jpeg",
       "mime": "image/jpeg",
       "id": "20261220-032015-625616",
       "creado": "2026-12-20T03:20:15",
       "ancho": 657,
       "alto": 467,
-      "editado": "2026-12-20T03:20:15",
+      "editado": "2026-12-20T17:13:52",
       "pos": {
-        "x": 0.76786,
-        "y": 0.20649,
-        "w": 0.16997
+        "x": 0.25794,
+        "y": 0.14604,
+        "w": 0.14749,
+        "r": 0.0
+      },
+      "credito": "",
+      "nota": "",
+      "etiquetas": []
+    },
+    {
+      "titulo": "En el lago - Nueva mezcla 2024",
+      "credito": "",
+      "nota": "",
+      "etiquetas": [],
+      "tipo": "musica",
+      "enlace": "https://open.spotify.com/intl-es/track/4v6xHTFWJGgBDZ21D46qBc?si=9fb7e4391d6e49c8",
+      "sitio": "open.spotify.com",
+      "portada": "medios/20261220-165131-c5358e.jpg",
+      "ancho": 300,
+      "alto": 300,
+      "id": "20261220-165132-23a480",
+      "creado": "2026-12-20T16:51:32",
+      "pos": {
+        "x": 0.5873,
+        "y": 0.02179,
+        "w": 0.09722,
+        "r": -2.9
       }
     },
     {
-      "tipo": "video",
-      "titulo": "Grabación de pantalla 2026-12-20 a la(s) 3.18.04 a.m.",
-      "archivo": "medios/Grabación de pantalla 2026-12-20 a la(s) 3.18.04 a.m..mp4",
-      "mime": "video/mp4",
-      "id": "20261220-033457-020378",
-      "creado": "2026-12-20T03:34:57",
-      "ancho": 1280,
-      "alto": 784,
-      "editado": "2026-12-20T03:34:57",
+      "titulo": "Buscaminas",
+      "credito": "",
+      "nota": "",
+      "etiquetas": [],
+      "tipo": "imagen",
+      "archivo": "medios/20261220-165245-c5c070.webp",
+      "mime": "image/webp",
+      "ancho": 417,
+      "alto": 549,
+      "id": "20261220-165245-41c54e",
+      "creado": "2026-12-20T16:52:45",
       "pos": {
-        "x": 0.07011,
-        "y": 0.27445,
-        "w": 0.15675
+        "x": 0.80159,
+        "y": 0.14968,
+        "w": 0.12235
+      },
+      "editado": "2026-12-20T17:13:36"
+    },
+    {
+      "titulo": "ACT DA FOOL by HARMONY KORINE [2010]",
+      "credito": "Wombat Ballerina Archive",
+      "nota": "",
+      "etiquetas": [],
+      "tipo": "video",
+      "enlace": "https://youtu.be/VeqYoutopvE?si=TbOxdLzBdhIJgck0",
+      "sitio": "youtu.be",
+      "portada": "medios/20261220-165353-24981d.jpg",
+      "ancho": 480,
+      "alto": 360,
+      "id": "20261220-165354-1c60cb",
+      "creado": "2026-12-20T16:53:54",
+      "pos": {
+        "x": 0.04365,
+        "y": 0.21868,
+        "w": 0.18915,
+        "r": 0.0
+      }
+    },
+    {
+      "titulo": "Some things last a long time",
+      "credito": "",
+      "nota": "",
+      "etiquetas": [],
+      "tipo": "video",
+      "archivo": "medios/20261220-170336-ff2c21.mp4",
+      "mime": "video/mp4",
+      "ancho": 1180,
+      "alto": 720,
+      "id": "20261220-170336-11c25b",
+      "creado": "2026-12-20T17:03:36",
+      "pos": {
+        "x": 0.8082,
+        "y": 0.28145,
+        "w": 0.25794
+      }
+    },
+    {
+      "titulo": "Ojala se te acabe la mirada constante",
+      "credito": "",
+      "nota": "",
+      "etiquetas": [],
+      "tipo": "imagen",
+      "archivo": "medios/20261220-170542-e568d3.jpeg",
+      "mime": "image/jpeg",
+      "ancho": 447,
+      "alto": 447,
+      "id": "20261220-170542-88a3f7",
+      "creado": "2026-12-20T17:05:42",
+      "pos": {
+        "x": 0.14418,
+        "y": 0.26641,
+        "w": 0.11376
+      }
+    },
+    {
+      "titulo": "Popsicles",
+      "credito": "",
+      "nota": "",
+      "etiquetas": [],
+      "tipo": "video",
+      "archivo": "medios/20261220-170909-232c97.mp4",
+      "mime": "video/mp4",
+      "ancho": 1188,
+      "alto": 720,
+      "id": "20261220-170909-7999ef",
+      "creado": "2026-12-20T17:09:09",
+      "pos": {
+        "x": 0.07143,
+        "y": 0.36576,
+        "w": 0.17526
+      }
+    },
+    {
+      "titulo": "palacios de memoria",
+      "credito": "",
+      "nota": "",
+      "etiquetas": [],
+      "tipo": "imagen",
+      "archivo": "medios/20261220-171632-851c98.webp",
+      "mime": "image/webp",
+      "ancho": 512,
+      "alto": 364,
+      "id": "20261220-171632-cbc8e0",
+      "creado": "2026-12-20T17:16:32",
+      "pos": {
+        "x": 0.68651,
+        "y": 0.19248,
+        "w": 0.11772
+      }
+    },
+    {
+      "titulo": "Chinese propaganda shirt",
+      "credito": "Jean paul gaultier",
+      "nota": "",
+      "etiquetas": [],
+      "tipo": "imagen",
+      "archivo": "medios/20261220-171746-a16720.webp",
+      "mime": "image/webp",
+      "ancho": 1000,
+      "alto": 1333,
+      "id": "20261220-171746-607cbf",
+      "creado": "2026-12-20T17:17:46",
+      "pos": {
+        "x": 0.76984,
+        "y": 0.33593,
+        "w": 0.13228
+      }
+    },
+    {
+      "titulo": "Chlöe y Harmony",
+      "credito": "",
+      "nota": "",
+      "etiquetas": [],
+      "tipo": "imagen",
+      "archivo": "medios/20261220-172023-48757e.avif",
+      "mime": "image/avif",
+      "ancho": 1178,
+      "alto": 1200,
+      "id": "20261220-172023-8fa7a4",
+      "creado": "2026-12-20T17:20:23",
+      "pos": {
+        "x": 0.04497,
+        "y": 0.42387,
+        "w": 0.14881
+      }
+    },
+    {
+      "titulo": "Quien no corre, vuela",
+      "credito": "Ray heredia",
+      "nota": "",
+      "etiquetas": [],
+      "tipo": "imagen",
+      "archivo": "medios/20261220-172354-a580de.jpeg",
+      "mime": "image/jpeg",
+      "ancho": 640,
+      "alto": 568,
+      "id": "20261220-172354-186326",
+      "creado": "2026-12-20T17:23:54",
+      "pos": {
+        "x": 0.28175,
+        "y": 0.37121,
+        "w": 0.12897
+      }
+    },
+    {
+      "titulo": "stoned moon",
+      "credito": "",
+      "nota": "",
+      "etiquetas": [],
+      "tipo": "imagen",
+      "archivo": "medios/20261220-173547-1d8944.jpg",
+      "mime": "image/jpeg",
+      "ancho": 746,
+      "alto": 894,
+      "id": "20261220-173547-1b39e4",
+      "creado": "2026-12-20T17:35:47",
+      "pos": {
+        "x": 0.77976,
+        "y": 0.42309,
+        "w": 0.16005
+      }
+    },
+    {
+      "titulo": "Lapiz pasta y cotona",
+      "credito": "@catatte",
+      "nota": "",
+      "etiquetas": [],
+      "tipo": "imagen",
+      "archivo": "medios/20261220-173933-6bebda.jpg",
+      "mime": "image/jpeg",
+      "ancho": 1169,
+      "alto": 1359,
+      "id": "20261220-173933-51cf90",
+      "creado": "2026-12-20T17:39:33",
+      "pos": {
+        "x": 0.82672,
+        "y": 0.22387,
+        "w": 0.11508
+      }
+    },
+    {
+      "titulo": "Prisionero",
+      "credito": "",
+      "nota": "",
+      "etiquetas": [],
+      "tipo": "musica",
+      "enlace": "https://open.spotify.com/intl-es/track/4SGz4WelOzPQitcm5CZvfA?si=f61493b0385345a6",
+      "sitio": "open.spotify.com",
+      "portada": "medios/20261220-174114-8c7283.jpg",
+      "ancho": 300,
+      "alto": 300,
+      "id": "20261220-174119-fc27ba",
+      "creado": "2026-12-20T17:41:19",
+      "pos": {
+        "x": 0.35648,
+        "y": 0.17458,
+        "w": 0.15013
+      }
+    },
+    {
+      "titulo": "Palace SS 21",
+      "credito": "Frank lebon",
+      "nota": "",
+      "etiquetas": [],
+      "tipo": "imagen",
+      "archivo": "medios/20261220-174426-4b47ca.jpg",
+      "mime": "image/jpeg",
+      "ancho": 1200,
+      "alto": 779,
+      "id": "20261220-174426-d08f2c",
+      "creado": "2026-12-20T17:44:26",
+      "pos": {
+        "x": 0.51257,
+        "y": 0.36913,
+        "w": 0.19907,
+        "r": 3.2
+      }
+    },
+    {
+      "titulo": "6 de copas",
+      "credito": "",
+      "nota": "",
+      "etiquetas": [],
+      "tipo": "imagen",
+      "archivo": "medios/20261220-174611-a007eb.webp",
+      "mime": "image/webp",
+      "ancho": 750,
+      "alto": 1000,
+      "id": "20261220-174611-d10cc3",
+      "creado": "2026-12-20T17:46:11",
+      "pos": {
+        "x": 0.04762,
+        "y": 0.29339,
+        "w": 0.11574
+      }
+    },
+    {
+      "titulo": "Too Pure - Alternate Version",
+      "credito": "",
+      "nota": "",
+      "etiquetas": [],
+      "tipo": "musica",
+      "enlace": "https://open.spotify.com/intl-es/track/0WZ0ECEPe9jByAfeXddLkT?si=016fec98aee04018",
+      "sitio": "open.spotify.com",
+      "portada": "medios/20261220-174853-9d59df.jpg",
+      "ancho": 300,
+      "alto": 300,
+      "id": "20261220-174855-287a13",
+      "creado": "2026-12-20T17:48:55",
+      "pos": {
+        "x": 0.14352,
+        "y": 0.47652,
+        "w": 0.09061
+      }
+    },
+    {
+      "titulo": "back to nowhere + warn'd in vain'",
+      "credito": "@dirtyharrrry",
+      "nota": "",
+      "etiquetas": [],
+      "tipo": "imagen",
+      "archivo": "medios/20261220-175427-ab88e8.jpg",
+      "mime": "image/jpeg",
+      "ancho": 1169,
+      "alto": 767,
+      "id": "20261220-175427-c04172",
+      "creado": "2026-12-20T17:54:27",
+      "pos": {
+        "x": 0.54828,
+        "y": 0.20623,
+        "w": 0.10251
+      }
+    },
+    {
+      "titulo": "The narcissist II",
+      "credito": "Dean blunt",
+      "nota": "",
+      "etiquetas": [],
+      "tipo": "imagen",
+      "archivo": "medios/20261220-175640-6d8700.jpeg",
+      "mime": "image/jpeg",
+      "ancho": 640,
+      "alto": 640,
+      "id": "20261220-175640-4e95d7",
+      "creado": "2026-12-20T17:56:40",
+      "pos": {
+        "x": 0.04034,
+        "y": 0.52244,
+        "w": 0.18981
+      }
+    },
+    {
+      "titulo": "Psycho realm",
+      "credito": "",
+      "nota": "",
+      "etiquetas": [],
+      "tipo": "imagen",
+      "archivo": "medios/20261220-180103-c500e0.jpeg",
+      "mime": "image/jpeg",
+      "ancho": 1000,
+      "alto": 756,
+      "id": "20261220-180103-94792d",
+      "creado": "2026-12-20T18:01:03",
+      "pos": {
+        "x": 0.45899,
+        "y": 0.41038,
+        "w": 0.09921
       }
     }
   ]

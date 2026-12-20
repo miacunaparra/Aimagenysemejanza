@@ -136,6 +136,31 @@ body.moviendo, body.moviendo .tarjeta { cursor: grabbing; user-select: none; }
 body.moviendo .tarjeta:not(.arrastrando) { pointer-events: none; }
 .tarjeta.arrastrando { z-index: 2000; rotate: 0deg; scale: 1.03; box-shadow: var(--sombra-alta); }
 
+/* lo que giraste a mano no se endereza al pasar el mouse (y en tu archivo, nada se endereza,
+   para que veas cómo queda) */
+.tarjeta.girada:hover, .tarjeta.girada.arrastrando,
+body.se-puede-mover .tarjeta:hover { rotate: var(--giro, 0deg); }
+
+/* cambiar el tamaño (esquina de abajo) y girar (esquina de arriba): solo en tu archivo */
+.manilla { display: none; }
+body.se-puede-mover .manilla {
+  display: block;
+  position: absolute;
+  z-index: 4;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border: 1.5px solid var(--azul);
+  opacity: 0;
+  transition: opacity .2s;
+}
+body.se-puede-mover .tarjeta:hover .manilla,
+.tarjeta.ajustando .manilla { opacity: 1; }
+.manilla-tamano { right: 6px; bottom: 6px; cursor: nwse-resize; }
+.manilla-giro { left: 6px; top: 6px; border-radius: 50%; cursor: grab; }
+.tarjeta.ajustando { z-index: 2000; box-shadow: var(--sombra-alta); transition: box-shadow .3s; }
+body.moviendo-tamano, body.moviendo-tamano .tarjeta { cursor: nwse-resize; }
+
 .tarjeta .medio { position: relative; width: 100%; background: #eee; }
 .tarjeta .medio img,
 .tarjeta .medio video {
