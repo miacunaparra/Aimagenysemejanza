@@ -156,9 +156,8 @@ function contenidoTarjeta(item) {
   const imagen = imagenDe(item);
   if (imagen) {
     const play = item.archivo && esAudio(item) ? `<button class="play" data-sonar="${item.id}" aria-label="reproducir"></button>` : "";
-    const insignia = !item.archivo && item.sitio ? `<span class="insignia">${esc(item.sitio)} ↗</span>` : "";
     return `<div class="medio" style="aspect-ratio:${proporcion(item)}">
-      <img src="${esc(ruta(imagen))}" alt="${esc(item.titulo || "")}" loading="lazy" decoding="async">${play}${insignia}${pie}</div>`;
+      <img src="${esc(ruta(imagen))}" alt="${esc(item.titulo || "")}" loading="lazy" decoding="async">${play}${pie}</div>`;
   }
   if (item.archivo && esAudio(item)) {
     return `<div class="ficha"><div class="etiqueta"><span>música</span></div>

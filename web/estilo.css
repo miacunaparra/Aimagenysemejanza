@@ -219,19 +219,6 @@ body.moviendo-tamano, body.moviendo-tamano .tarjeta { cursor: nwse-resize; }
 .progreso i { display: block; height: 1px; width: 100%; background: var(--gris-claro); position: relative; }
 .progreso i b { position: absolute; left: 0; top: -.5px; height: 2px; width: 0; background: var(--azul); }
 
-.insignia {
-  position: absolute;
-  top: 10px; right: 10px;
-  z-index: 2;
-  font-size: 11px;
-  padding: 3px 8px 4px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .9);
-  color: var(--tinta);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
 /* ------------------------------------------------ detalle */
 
 .detalle {
